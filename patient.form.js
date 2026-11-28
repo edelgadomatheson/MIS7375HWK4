@@ -167,6 +167,33 @@ zipField.addEventListener('input', () => {
     }
   updateErrorSummary();
 });
+zipField.addEventListener("blur", async () => {
+    const zip = zipField.value.trim();
+    if (zip.length !== 5) return;
+    try {
+        const response =
+            await fetch(`https://api.zippopotam.us/us/${zip}`);
+        if (!response.ok) {
+            throw new Error("ZIP not found");
+        }
+        const data = await response.json();
+        document.getElementById("city").value =
+            data.places[0]["place name"];
+        const stateAbbreviation =
+            data.places[0]["state abbreviation"];
+        const stateDropdown =
+            document.getElementById("state");
+        [...stateDropdown.options].forEach(option => 
+            if (option.value === stateAbbreviation) {
+                option.selected = true;
+            }
+        });
+    } catch (error) {
+        console.error("ZIP lookup failed:", error);
+        document.getElementById("zipError").textContent =
+            "Unable to locate ZIP Code.";
+    }
+});
 
 const emailField = document.querySelector('input[name="email"]');
 emailField.addEventListener('input', () => {
@@ -622,35 +649,6 @@ reviewArea.innerHTML = `
  ${formatResult("Health Rating", health, validateSlider(health))}
 
 `;
-});
-
-const zipField = document.getElementById("zip");
-zipField.addEventListener("blur", async () => {
-    const zip = zipField.value.trim();
-    if (zip.length !== 5) return;
-    try {
-        const response = await fetch(
-            `https://api.zippopotam.us/us/${zip}`
-        );
-        if (!response.ok) {
-            throw new Error("ZIP not found");
-        }
-        const data = await response.json();
-        document.getElementById("city").value =
-            data.places[0]["place name"];
-        const stateAbbreviation =
-            data.places[0]["state abbreviation"];
-        const stateDropdown =
-            document.getElementById("state");
-        [...stateDropdown.options].forEach(option => {
-            if (option.value === stateAbbreviation) {
-                option.selected = true;
-            }
-        });
-    } catch (error) {
-        document.getElementById("zipError").textContent =
-            "Unable to locate ZIP Code.";
-    }
 });
 
 
