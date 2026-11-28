@@ -113,13 +113,13 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
             <td>City:</td>
             <td><input type="text" name="city" maxlength="30" required
                        title="Enter your city (2-30 characters)"
-                       pattern=".{2,30}"><span class="error" id="cityError"></span></td>
+                       pattern=".{2,30}" id="city"><span class="error" id="cityError"></span></td>
                 
         </tr>
          <tr>
             <td>State:</td>
             <td><select name="state" required
-                        title="Select your state from the list">
+                        title="Select your state from the list" id="state">
                 <option value="">-- Select State --</option>
                 <option value="AL">AL</option>
                 <option value="AK">AK</option>
