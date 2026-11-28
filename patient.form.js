@@ -425,7 +425,7 @@ form.addEventListener('submit', (e) => {
         alert("Please fix the errors before submitting.");
         return;
     }
-
+    setCookie("firstName", firstNameValue, 30);
     window.location.href = "thankyou.html";
 
 });
@@ -681,6 +681,26 @@ reviewArea.innerHTML = `
 `;
 });
 
+window.addEventListener("load", () => {
+    const savedName = getCookie("firstName");
+    const welcome =
+        document.getElementById("welcomeMessage");
+    const button =
+        document.getElementById("newUserBtn");
+    if (savedName !== "") {
+        welcome.textContent =
+            `Welcome Back, ${savedName}`;
+        button.style.display = "inline-block";
+    }
+    else {
+        welcome.textContent =
+            "Welcome New User";
+    }
+});
 
-
-
+document
+.getElementById("newUserBtn")
+.addEventListener("click", () => {
+    deleteCookie("firstName");
+    location.reload();
+});
