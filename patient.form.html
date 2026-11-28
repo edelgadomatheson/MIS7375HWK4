@@ -110,6 +110,13 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
                 
         </tr>
          <tr>
+            <td>Zip Code:</td>
+            <td><input type="text" name="zip" maxlength="10" required
+                       title="Enter your ZIP code (5 digits or ZIP+4 format)"
+                       pattern="\d{5}(-\d{4})?"><span class="error" id="zipError"></span></td>
+                 
+        </tr>
+         <tr>
             <td>City:</td>
             <td><input type="text" name="city" maxlength="30" required
                        title="Enter your city (2-30 characters)"
@@ -174,13 +181,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
 </select><span class="error" id="stateError"></span></td>
           
         </tr>
-        <tr>
-            <td>Zip Code:</td>
-            <td><input type="text" name="zip" maxlength="10" required
-                       title="Enter your ZIP code (5 digits or ZIP+4 format)"
-                       pattern="\d{5}(-\d{4})?"><span class="error" id="zipError"></span></td>
-                 
-        </tr>
+
         <tr>
             <td>Email</td>
             <td><input type="email" name="email" maxlength="50" required
