@@ -91,12 +91,19 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
                   
         </tr>
         <tr>
-            <td>Address Line 1:</td>
-            <td><input type="text" name="address1" maxlength="30" required
-                       title="Enter your street address (2 to 30 characters)"
-                       pattern=".{2,30}"><span class="error" id="address1Error"></span></td>
-                
-        </tr>
+           <td>Address Line 1:</td>
+               <td>
+                  <input type="text"
+               name="address1"
+               id="address1"
+               maxlength="30"
+               required
+               title="Enter your street address (2 to 30 characters)"
+               pattern=".{2,30}">   <span class="error" id="address1Error"></span>
+
+                  <div id="addressSuggestions"></div>
+            </td>
+       </tr>
         <tr>
             <td>Address Line 2:</td>
             <td><input type="text" name="address2" maxlength="30"
