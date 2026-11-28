@@ -183,7 +183,7 @@ zipField.addEventListener("blur", async () => {
             data.places[0]["state abbreviation"];
         const stateDropdown =
             document.getElementById("state");
-        [...stateDropdown.options].forEach(option => 
+        [...stateDropdown.options].forEach(option => {
             if (option.value === stateAbbreviation) {
                 option.selected = true;
             }
