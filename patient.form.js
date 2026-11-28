@@ -652,7 +652,43 @@ addressField.addEventListener("input", async () => {
     }
 });
 
-
+function fillAddress(location) {
+    document.getElementById("address1").value =
+        location.display_name.split(",")[0];
+    suggestionsDiv.innerHTML = "";
+    fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${location.lat}&lon=${location.lon}`
+    )
+    .then(response => response.json())
+    .then(data => {
+        const address = data.address;
+        const city =
+            address.city ||
+            address.town ||
+            address.village ||
+            "";
+        const state =
+            address.state_code ||
+            address.state ||
+            "";
+        const zip =
+            address.postcode ||
+            "";
+        document.querySelector('input[name="city"]').value = city;
+        document.querySelector('input[name="zip"]').value = zip;
+        // State dropdown
+        const stateDropdown =
+            document.querySelector('select[name="state"]');
+        [...stateDropdown.options].forEach(option => {
+            if (
+                option.value === state ||
+                option.text === state
+            ) {
+                option.selected = true;
+            }
+        });
+    });
+}
 
 
 
