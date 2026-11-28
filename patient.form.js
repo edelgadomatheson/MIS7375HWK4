@@ -6,6 +6,36 @@
 //Version: 1.1
 //Description: Patient Registration Form for whenever a patient visits the clinic.
 
+function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie =
+        name + "=" + value + ";" +
+        expires + ";" +
+        "path=/";
+}
+
+function getCookie(name) {
+    const cookieName = name + "=";
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const cookies = decodedCookie.split(';');
+    for (let cookie of cookies) {
+        cookie = cookie.trim();
+        if (cookie.indexOf(cookieName) === 0) {
+            return cookie.substring(cookieName.length);
+        }
+    }
+    return "";
+}
+function deleteCookie(name) {
+    document.cookie =
+        name +
+        "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+}
+
+
+
 //validate the passwords are the same. 
 const password= document.querySelector('input[name="password"]');
 const confirmPassword= document.querySelector('input[name="confirmPassword"]');
