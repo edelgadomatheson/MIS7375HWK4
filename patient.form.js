@@ -623,73 +623,35 @@ reviewArea.innerHTML = `
 
 `;
 });
-//FetchAPI for addresss
-const addressField = document.getElementById("address1");
-const suggestionsDiv = document.getElementById("addressSuggestions");
-addressField.addEventListener("input", async () => {
-    const query = addressField.value.trim();
-    if (query.length < 4) {
-        suggestionsDiv.innerHTML = "";
-        return;
-    }
+
+const zipField = document.getElementById("zip");
+zipField.addEventListener("blur", async () => {
+    const zip = zipField.value.trim();
+    if (zip.length !== 5) return;
     try {
         const response = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&countrycodes=us&limit=5`
+            `https://api.zippopotam.us/us/${zip}`
         );
-        const results = await response.json();
-        suggestionsDiv.innerHTML = "";
-        results.forEach(location => {
-            const option = document.createElement("div");
-            option.className = "address-option";
-            option.textContent = location.display_name;
-            option.addEventListener("click", () => {
-                fillAddress(location);
-            });
-            suggestionsDiv.appendChild(option);
-        });
-    } catch (error) {
-        console.error("Address lookup failed", error);
-    }
-});
-
-function fillAddress(location) {
-    document.getElementById("address1").value =
-        location.display_name.split(",")[0];
-    suggestionsDiv.innerHTML = "";
-    fetch(
-        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${location.lat}&lon=${location.lon}`
-    )
-    .then(response => response.json())
-    .then(data => {
-        const address = data.address;
-        const city =
-            address.city ||
-            address.town ||
-            address.village ||
-            "";
-        const state =
-            address.state_code ||
-            address.state ||
-            "";
-        const zip =
-            address.postcode ||
-            "";
-        document.querySelector('input[name="city"]').value = city;
-        document.querySelector('input[name="zip"]').value = zip;
-        // State dropdown
+        if (!response.ok) {
+            throw new Error("ZIP not found");
+        }
+        const data = await response.json();
+        document.getElementById("city").value =
+            data.places[0]["place name"];
+        const stateAbbreviation =
+            data.places[0]["state abbreviation"];
         const stateDropdown =
-            document.querySelector('select[name="state"]');
+            document.getElementById("state");
         [...stateDropdown.options].forEach(option => {
-            if (
-                option.value === state ||
-                option.text === state
-            ) {
+            if (option.value === stateAbbreviation) {
                 option.selected = true;
             }
         });
-    });
-}
-
+    } catch (error) {
+        document.getElementById("zipError").textContent =
+            "Unable to locate ZIP Code.";
+    }
+});
 
 
 
