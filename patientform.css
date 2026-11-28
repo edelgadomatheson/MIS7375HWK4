@@ -9,6 +9,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
 
 #banner {
     position: sticky;
+    top: 0;
     background-color: #e6f2ff;
     display: flex;
     align-items: center;
