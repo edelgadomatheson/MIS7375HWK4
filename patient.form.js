@@ -258,7 +258,7 @@ userIDField.addEventListener('input', () => {
     }
   updateErrorSummary();
 });
-
+ const passwordValue = document.querySelector('input[name="password"]').value;
 passwordField.addEventListener("focus", () => {
     document.getElementById("passwordRequirements").style.display =
         "block";
@@ -476,7 +476,7 @@ form.addEventListener('submit', (e) => {
         document.getElementById("lastNameError").textContent = "Invalid last name.";
     }
 
-    const passwordValue = document.querySelector('input[name="password"]').value;
+  
     const userID = document.querySelector('input[name="userID"]').value.trim();
     const firstNameValue = document.querySelector('input[name="firstName"]').value.trim();
     const lastNameValue = document.querySelector('input[name="lastName"]').value.trim();
