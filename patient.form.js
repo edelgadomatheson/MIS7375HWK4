@@ -106,40 +106,47 @@ genderField.addEventListener('change', () => {
 });
 
 // SSN field
+// SSN field
 const ssnField = document.querySelector('input[name="ssn"]');
 
+// Format SSN while typing
 ssnField.addEventListener('input', () => {
-
     let value = ssnField.value.replace(/\D/g, '');
-
     value = value.substring(0, 9);
-
     if (value.length > 5) {
         value = `${value.slice(0,3)}-${value.slice(3,5)}-${value.slice(5)}`;
     }
     else if (value.length > 3) {
         value = `${value.slice(0,3)}-${value.slice(3)}`;
     }
-
     ssnField.value = value;
-
+    ssnField.style.border = "";
+    document.getElementById("ssnError").textContent = "";
 });
-
 ssnField.addEventListener('blur', () => {
-
     const error = document.getElementById("ssnError");
-
     if (!validateSSN(ssnField.value)) {
-
         error.textContent = "SSN must contain 9 digits.";
         ssnField.style.border = "2px solid red";
-
     }
     else {
         error.textContent = "";
         ssnField.style.border = "2px solid green";
     }
     updateErrorSummary();
+});
+
+// Show / Hide SSN
+const toggleSSNButton =
+    document.getElementById("toggleSSN");
+toggleSSNButton.addEventListener("click", () => {
+    if (ssnField.type === "password") {
+        ssnField.type = "text";
+        toggleSSNButton.textContent = "Hide SSN";
+    } else {
+        ssnField.type = "password";
+        toggleSSNButton.textContent = "Show SSN";
+    }
 });
 
 const address1Field = document.querySelector('input[name="address1"]');
