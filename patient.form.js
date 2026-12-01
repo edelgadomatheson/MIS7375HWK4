@@ -275,7 +275,7 @@ passwordField.addEventListener('input', () => {
     const specialReq = document.getElementById("specialReq");
     const lengthReq = document.getElementById("lengthReq");
     const userID = userIDField.value.trim();
-    const firstName = firstNameField.value.trim();
+    const firstName = firstNameInput.value.trim();
     const lastName = lastNameField.value.trim();
 
 if (/[A-Z]/.test(value)) {
