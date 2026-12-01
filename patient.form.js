@@ -259,14 +259,79 @@ userIDField.addEventListener('input', () => {
   updateErrorSummary();
 });
 
+passwordField.addEventListener("focus", () => {
+    document.getElementById("passwordRequirements").style.display =
+        "block";
+});
+
 const passwordField = document.querySelector('input[name="password"]');
 passwordField.addEventListener('input', () => {
     const error = document.getElementById("passwordError");
     const value = passwordField.value;
+    const upperReq = document.getElementById("upperReq");
+    const lowerReq = document.getElementById("lowerReq");
+    const numberReq = document.getElementById("numberReq");
+    const specialReq = document.getElementById("specialReq");
+    const lengthReq = document.getElementById("lengthReq");
     const userID = userIDField.value.trim();
     const firstName = firstNameField.value.trim();
     const lastName = lastNameField.value.trim();
 
+if (/[A-Z]/.test(value)) {
+    upperReq.textContent =
+        "✅ Must contain an uppercase letter";
+    upperReq.style.color = "green";
+}
+else {
+    upperReq.textContent =
+        "❌ Must contain an uppercase letter";
+    upperReq.style.color = "red";
+}
+if (/[a-z]/.test(value)) {
+    lowerReq.textContent =
+        "✅ Must contain a lowercase letter";
+    lowerReq.style.color = "green";
+}
+else {
+    lowerReq.textContent =
+        "❌ Must contain a lowercase letter";
+    lowerReq.style.color = "red";
+}
+
+if (/\d/.test(value)) {
+    numberReq.textContent =
+        "✅ Must contain a number";
+    numberReq.style.color = "green";
+}
+else {
+    numberReq.textContent =
+        "❌ Must contain a number";
+    numberReq.style.color = "red";
+}
+
+if (/[!@#%^&*()\-_=+\\/><.,`~]/.test(value)) {
+    specialReq.textContent =
+        "✅ Must contain a special character";
+    specialReq.style.color = "green";
+}
+else {
+    specialReq.textContent =
+        "❌ Must contain a special character";
+    specialReq.style.color = "red";
+}
+if (value.length >= 8 && value.length <= 30) {
+    lengthReq.textContent =
+        "✅ Must be 8-30 characters";
+    lengthReq.style.color = "green";
+}
+else {
+    lengthReq.textContent =
+        "❌ Must be 8-30 characters";
+    lengthReq.style.color = "red";
+}
+
+
+ 
     let messages = [];
 
     if (value.length < 8 || value.length > 30) {
