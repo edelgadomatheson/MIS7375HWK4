@@ -259,12 +259,13 @@ userIDField.addEventListener('input', () => {
   updateErrorSummary();
 });
  const passwordValue = document.querySelector('input[name="password"]').value;
+const passwordField = document.querySelector('input[name="password"]');
 passwordField.addEventListener("focus", () => {
     document.getElementById("passwordRequirements").style.display =
         "block";
 });
 
-const passwordField = document.querySelector('input[name="password"]');
+
 passwordField.addEventListener('input', () => {
     const error = document.getElementById("passwordError");
     const value = passwordField.value;
