@@ -208,7 +208,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
             <td>Password:</td>
             <td><input type="password" name="password" maxlength="30" required
                        title="8-30 characters, must include one uppercase, one lowercase, one number and one special character"
-                       pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#%^&*()\-_=+\\/><.,`~]).{8,30}"><span class="error" id="passwordError"></span></td>
+                   ><span class="error" id="passwordError"></span>
           <div id="passwordRequirements" style="display:none;">
              <div id="upperReq">❌ Must contain an uppercase letter</div>
              <div id="lowerReq">❌ Must contain a lowercase letter</div>
@@ -216,7 +216,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
              <div id="specialReq">❌ Must contain a special character</div>
              <div id="lengthReq">❌ Must be 8-30 characters</div>
          </div>
-
+       </td>
 <span class="error" id="passwordError"></span>        
          <div id="confirmPasswordWarning" style="color:red; font-size:12px;"></div>
 
