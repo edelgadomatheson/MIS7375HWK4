@@ -56,6 +56,7 @@ firstNameInput.addEventListener('input', () => {
         error.style.color = "red";
     } else {
         error.textContent = "";
+     firstNameInput.textContent = "✅";
     
     }
   updateErrorSummary();
