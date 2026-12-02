@@ -59,7 +59,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
         </tr> 
         <tr>
             <td>Middle Initial:</td>
-            <td><input type="text" name="middleInitial" maxlength="1"
+            <td><input type="text" name="middleInitial" maxlength="1" placeholder="Optional"
                        title= "Enter your middle initial (letters only)"><span class="error" id="middleInitialError"></span></td>
                        
          
@@ -111,7 +111,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
        </tr>
         <tr>
             <td>Address Line 2:</td>
-            <td><input type="text" name="address2" maxlength="30"
+            <td><input type="text" name="address2" maxlength="30" placeholder="Optional"
                        title="Optional: Apt, suite, or unit number (2 to 30 characters)"
                        pattern=".{2,30}"> <span class="error" id="address2Error"></span</td>
                 
@@ -229,12 +229,12 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
         </tr>
          <tr>
             <td>Symptoms:</td>
-            <td><textarea name="symptoms" rows="3" cols="50"
+            <td><textarea name="symptoms" rows="3" cols="50" placeholder="Optional"
                           title="Describe any symptoms. (No double quotes)"
                           pattern='[^"]*'></textarea><span class="error" id="symptomsError"></span></td>
         </tr>
         <tr>
-            <td>Medical History:</td>
+            <td>Medical History :</td>
             <td title="Check all medical conditions that apply">
                 <input type="checkbox" name="diabetes"> Diabetes<br>
                 <input type="checkbox" name="bp"> High Blood Pressure<br>
