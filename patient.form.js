@@ -538,7 +538,7 @@ form.addEventListener('submit', (e) => {
         return;
     }
     setCookie("firstName", firstNameValue, 30);
-    window.location.href = "thankyou.html";
+    showReviewModal();
 
 });
 //js for the slider to adjust its value live
@@ -818,3 +818,30 @@ document
     deleteCookie("firstName");
     location.reload();
 });
+
+function showReviewModal() {
+    const modal = document.getElementById("reviewModal");
+    const content = document.getElementById("modalReviewContent");
+    const firstName = document.querySelector('input[name="firstName"]').value;
+    const lastName = document.querySelector('input[name="lastName"]').value;
+    const email = document.querySelector('input[name="email"]').value;
+    const insurance = document.querySelector('input[name="insurance"]:checked')?.value || "Not Selected";
+    content.innerHTML = `
+        <p><strong>First Name:</strong> ${firstName}</p>
+        <p><strong>Last Name:</strong> ${lastName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Insurance:</strong> ${insurance}</p>
+    `;
+    modal.style.display = "block";
+}
+
+document.getElementById("editButton").addEventListener("click", () => {
+    document.getElementById("reviewModal").style.display = "none";
+});
+document
+ .getElementById("confirmButton")
+ .addEventListener("click", () => {
+    window.location.href =
+        "thankyou.html";
+});
+
