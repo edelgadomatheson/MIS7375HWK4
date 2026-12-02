@@ -166,7 +166,8 @@ body{
 }
 
 .success {
+    display: inline-block;
+    width: 25px;
     color: green;
     font-weight: bold;
-    margin-left: 5px;
 }
