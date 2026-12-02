@@ -78,21 +78,25 @@ miField.addEventListener('input', () => {
 const lastNameField = document.querySelector('input[name="lastName"]');
 lastNameField.addEventListener('input', () => {
     const error = document.getElementById("lastNameError");
+    const lastNameCheck = document.getElementById("lastNameCheck");
     if (!validateLastName(lastNameField.value.trim())) {
         error.textContent = "Last name must be 2–30 letters.";
     } else {
         error.textContent = "";
+        lastNameCheck.textContent = "✅";
     }
   updateErrorSummary();
 });
 
 const dobField2 = document.querySelector('input[name="dob"]');
-dobField2.addEventListener('blur', () => {
+dobField2.addEventListener('change', () => {
     const error = document.getElementById("dobError");
+    const dobCheck = document.getElementById("dobCheck");
     if (!validateDOB(dobField2.value)) {
         error.textContent = "Invalid date of birth.";
     } else {
         error.textContent = "";
+        dobCheck.textContent = "✅";
     }
   updateErrorSummary();
 });
@@ -100,10 +104,12 @@ dobField2.addEventListener('blur', () => {
 const genderField = document.querySelector('select[name="gender"]');
 genderField.addEventListener('change', () => {
     const error = document.getElementById("genderError");
+    const genderCheck = document.getElementById("genderCheck");
     if (!validateGender(genderField.value)) {
         error.textContent = "Please select a gender.";
     } else {
         error.textContent = "";
+        genderCheck.textContent = "✅";
     }
   updateErrorSummary();
 });
@@ -125,16 +131,20 @@ ssnField.addEventListener('input', () => {
     ssnField.value = value;
     ssnField.style.border = "";
     document.getElementById("ssnError").textContent = "";
+    document.getElementById("ssnCheck").textContent = "";
 });
 ssnField.addEventListener('blur', () => {
     const error = document.getElementById("ssnError");
+    const ssnCheck = document.getElementById("ssnCheck");
     if (!validateSSN(ssnField.value)) {
         error.textContent = "SSN must contain 9 digits.";
         ssnField.style.border = "2px solid red";
+        ssnCheck.textContent = "";
     }
     else {
         error.textContent = "";
         ssnField.style.border = "2px solid green";
+        ssnCheck.textContent = "✅";
     }
     updateErrorSummary();
 });
@@ -155,10 +165,13 @@ toggleSSNButton.addEventListener("click", () => {
 const address1Field = document.querySelector('input[name="address1"]');
 address1Field.addEventListener('input', () => {
     const error = document.getElementById("address1Error");
+    const address1Check = document.getElementById("address1Check");
     if (!validateAddress1(address1Field.value)) {
         error.textContent = "Address must be 2–30 characters.";
+       address1Check.textContent = "";
     } else {
         error.textContent = "";
+        address1Check.textContent = "✅";
     }
   updateErrorSummary();
 });
@@ -200,8 +213,12 @@ stateField.addEventListener('change', () => {
 const zipField = document.querySelector('input[name="zip"]');
 zipField.addEventListener('input', () => {
     const error = document.getElementById("zipError");
+      document.getElementById("zipCheck").textContent = "";
+     document.getElementById("cityCheck").textContent = "";
+     document.getElementById("stateCheck").textContent = "";
     if (!validateZip(zipField.value)) {
         error.textContent = "ZIP must be 5 digits.";
+
     } else {
         error.textContent = "";
     }
@@ -228,36 +245,49 @@ zipField.addEventListener("blur", async () => {
                 option.selected = true;
             }
         });
+      document.getElementById("zipCheck").textContent = "✅";
+      document.getElementById("cityCheck").textContent = "✅";
+      document.getElementById("stateCheck").textContent = "✅";
     } catch (error) {
         console.error("ZIP lookup failed:", error);
         document.getElementById("zipError").textContent =
             "Unable to locate ZIP Code.";
+     document.getElementById("zipCheck").textContent = "";
+     document.getElementById("cityCheck").textContent = "";
+     document.getElementById("stateCheck").textContent = "";
     }
 });
 
 const emailField = document.querySelector('input[name="email"]');
 emailField.addEventListener('input', () => {
     const error = document.getElementById("emailError");
+    const emailCheck = document.getElementById("emailCheck");
     const value = emailField.value.trim();
     // Don't complain until user actually types something
     if (value === "") {
         error.textContent = "";
+        emailCheck.textContent = "";
     }
     else if (!validateEmail(value)) {
         error.textContent = "Invalid email format.";
+        emailCheck.textContent = "";
     }
     else {
         error.textContent = "";
+        emailCheck.textContent = "✅";
     }
 });
 
 const userIDField = document.querySelector('input[name="userID"]');
 userIDField.addEventListener('input', () => {
     const error = document.getElementById("userIDError");
+    const userIDCheck = document.getElementById("userIDCheck");
     if (!validateUserID(userIDField.value)) {
         error.textContent = "User ID must start with a letter and be 5–30 characters.";
+        userIDCheck.textContent = "";
     } else {
         error.textContent = "";
+        userIDCheck.textContent = "✅";
     }
   updateErrorSummary();
 });
@@ -365,10 +395,13 @@ else {
     }
 
     // Display messages
+    const passwordCheck = document.getElementById("passwordCheck");
     if (messages.length > 0) {
         error.textContent = messages.join(" ");
+        passwordCheck.textContent = "";
     } else {
         error.textContent = "";
+        passwordCheck.textContent = "✅";
     }
 });
 
@@ -376,10 +409,13 @@ else {
 const confirmPasswordField = document.querySelector('input[name="confirmPassword"]');
 confirmPasswordField.addEventListener('input', () => {
     const error = document.getElementById("confirmPasswordError");
+    const confirmPasswordCheck = document.getElementById("confirmPasswordCheck")
     if (!validateConfirmPassword(passwordField.value, confirmPasswordField.value)) {
         error.textContent = "Passwords do not match.";
+         confirmPasswordCheck.textContent = "";
     } else {
         error.textContent = "";
+        confirmPasswordCheck.textContent = "✅";
     }
   updateErrorSummary();
 });
