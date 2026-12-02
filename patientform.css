@@ -171,3 +171,9 @@ body{
     color: green;
     font-weight: bold;
 }
+
+.statusColumn {
+    border: none !important;
+    width: 40px;
+    text-align: center;
+}
