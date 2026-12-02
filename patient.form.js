@@ -896,4 +896,40 @@ window.addEventListener("load", () => {
         });
 });
 
+let inactivityTimer;
+let warningTimer;
 
+function resetInactivityTimer() {
+    clearTimeout(inactivityTimer);
+    clearTimeout(warningTimer);
+    document.getElementById("timeoutModal").style.display =
+        "none";
+    inactivityTimer = setTimeout(showTimeoutWarning, 300000);
+}
+
+function showTimeoutWarning() {
+    document.getElementById("timeoutModal").style.display =
+        "block";
+    warningTimer = setTimeout(resetForm, 60000);
+}
+
+function resetForm() {
+    document.querySelector("form").reset();
+    document.getElementById("timeoutModal").style.display =
+        "none";
+    updateErrorSummary();
+}
+
+document.getElementById("stayActiveButton")
+.addEventListener("click", () => {
+    resetInactivityTimer();
+});
+
+document.addEventListener("click",
+    resetInactivityTimer);
+document.addEventListener("keypress",
+    resetInactivityTimer);
+document.addEventListener("mousemove",
+    resetInactivityTimer);
+
+resetInactivityTimer();
