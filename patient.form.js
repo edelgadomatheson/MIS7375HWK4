@@ -694,7 +694,7 @@ function updateErrorSummary() {
             errorCount++;
         }
     });
-    errorCount = Math.max(0, errorCount - 1);
+    //errorCount = Math.max(0, errorCount - 1);
    
     const firstName = document.querySelector('input[name="firstName"]').value.trim();
     const lastName = document.querySelector('input[name="lastName"]').value.trim();
@@ -709,6 +709,7 @@ function updateErrorSummary() {
     const userID = document.querySelector('input[name="userID"]').value.trim();
     const password = document.querySelector('input[name="password"]').value;
     const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+    const insurance = document.querySelector('input[name="insurance"]:checked')?.value || "";
     const requiredFieldsComplete =
         firstName !== "" &&
         lastName !== "" &&
@@ -723,6 +724,7 @@ function updateErrorSummary() {
         userID !== "" &&
         password !== "" &&
         confirmPassword !== "";
+        insurance !== "";
 
     const summary = document.getElementById("errorSummary");
     const submitBtn = document.getElementById("submitBtn");
