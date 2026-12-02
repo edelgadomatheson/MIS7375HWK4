@@ -51,12 +51,14 @@ const firstNameInput = document.querySelector('input[name="firstName"]');
 firstNameInput.addEventListener('input', () => {
     const value = firstNameInput.value.trim();
     const error = document.getElementById("firstNameError");
+    const firstNameCheck = document.getElementById("firstNameCheck");
+
     if (!validateFirstName(value)) {
         error.textContent = "First name must be 2–30 letters.";
         error.style.color = "red";
     } else {
         error.textContent = "";
-     firstNameInput.textContent = "✅";
+     firstNameCheck.textContent = "✅";
     
     }
   updateErrorSummary();
