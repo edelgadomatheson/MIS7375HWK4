@@ -723,7 +723,7 @@ function updateErrorSummary() {
         email !== "" &&
         userID !== "" &&
         password !== "" &&
-        confirmPassword !== "";
+        confirmPassword !== ""
         insurance !== "";
 
     const summary = document.getElementById("errorSummary");
