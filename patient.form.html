@@ -72,14 +72,13 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
             <td>Last Name:</td>
             <td><input type="text" name="lastName" maxlength="30" required
                        title="Enter your Last Name (Letters, apostrophes, and dashes only)">  <span class="error" id="lastNameError"></span></td>
-               
+            <td class="statusColumn">  <span class="success" id="lastNameCheck"></span> </td>
         </tr>
         <tr>
             <td>Date of Birth:</td>
             <td><input type="date" name="dob" required
                        title= "Please enter your Date of Birth (MM/DD/YYYY); Cannot be in the future or more than 120 years ago." ><span class="error" id="dobError"></span></td>
-                       
-     
+            <td class="statusColumn"> <span class="success" id="dobCheck"></span> </td>       
         </tr>
         <tr>
             <td>Gender:</td>
@@ -91,7 +90,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
                 <option value="other">Other</option>
                 </select>
             <span class="error" id="genderError"></span></td>
-              
+            <td class="statusColumn"> <span class="success" id="genderCheck"></span> </td>
         </tr>
         <tr>
             <td>Social Security Number:</td>
@@ -99,7 +98,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
                        title="Enter your 9 digit SSN (numbers only)" >
                        <button type= "button" id="toggleSSN"> Show SSN </button>
                        <span class="error" id="ssnError"></span></td>
-                  
+            <td class="statusColumn"> <span class="success" id="ssnCheck"></span> </td>
         </tr>
         <tr>
            <td>Address Line 1:</td>
@@ -112,6 +111,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
                title="Enter your street address (2 to 30 characters)"
                pattern=".{2,30}">   <span class="error" id="address1Error"></span>
             </td>
+            <td class="statusColumn"> <span class="success" id="address1Check"></span> </td>
        </tr>
         <tr>
             <td>Address Line 2:</td>
@@ -125,14 +125,14 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
             <td><input type="text" name="zip" maxlength="10" required
                        title="Enter your ZIP code (5 digits or ZIP+4 format)"
                        pattern="\d{5}(-\d{4})?"><span class="error" id="zipError"></span></td>
-                 
+                 <td class="statusColumn"> <span class="success" id="zipCheck"> </span></td>
         </tr>
          <tr>
             <td>City:</td>
             <td><input type="text" name="city" maxlength="30" required
                        title="Enter your city (2-30 characters)"
                        pattern=".{2,30}" id="city"><span class="error" id="cityError"></span></td>
-                
+                <td class="statusColumn"> <span class="success" id="cityCheck"></span></td>
         </tr>
          <tr>
             <td>State:</td>
@@ -190,7 +190,7 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
                 <option value="WI">WI</option>
                 <option value="WY">WY</option>
 </select><span class="error" id="stateError"></span></td>
-          
+          <td class="statusColumn"> <span class="success" id="stateCheck"></span></td>
         </tr>
 
         <tr>
@@ -198,15 +198,14 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
             <td><input type="email" name="email" maxlength="50" required
                        title="Enter your Email Address (example: youremail@domain.com)"
                        pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"><span class="error" id="emailError"></span></td>
-                
-                
+             <td class="statusColumn"> <span class="success" id="emailCheck"></span></td>          
         </tr>
         <tr>
             <td>User ID:</td>
             <td><input type="text" name="userID" maxlength="30" required
                        title="5-30 characters. Must start with a letter. Letters/numbers/_/- only. No Spaces"
-                       pattern="^[A-Za-z][A-Za-z0-9_-]{4,29}$"><span class="error" id="userIDError"></td>
-               </span>
+                       pattern="^[A-Za-z][A-Za-z0-9_-]{4,29}$"><span class="error" id="userIDError"></span></td>
+             <td class="statusColumn"> <span class="success" id="userIDCheck"></span></td>
         </tr>
         <tr>
             <td>Password:</td>
@@ -220,16 +219,16 @@ Description: Patient Registration Form for whenever a patient visits the clinic.
              <div id="specialReq">❌ Must contain a special character</div>
              <div id="lengthReq">❌ Must be 8-30 characters</div>
          </div>
-       </td>
-<span class="error" id="passwordError"></span>        
+          <span class="error" id="passwordError"></span>        
          <div id="confirmPasswordWarning" style="color:red; font-size:12px;"></div>
-
+       </td>
+            <td class="statusColumn"><span class="success" id="passwordCheck"></span></td>
         </tr>
         <tr>
             <td>Confirm Password:</td>
             <td><input type="password" name="confirmPassword" maxlength="30" required
                        title="Re-enter your password to confirm"> <span class="error" id="confirmPasswordError"></span></td>
-             
+             <td class="statusColumn"><span class="success" id="confirmPasswordCheck"></span></td>
         </tr>
          <tr>
             <td>Symptoms:</td>
