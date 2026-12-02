@@ -838,13 +838,17 @@ function showReviewModal() {
     modal.style.display = "block";
 }
 
-document.getElementById("editButton").addEventListener("click", () => {
-    document.getElementById("reviewModal").style.display = "none";
+window.addEventListener("load", () => {
+    document.getElementById("editButton")
+        .addEventListener("click", () => {
+            document.getElementById("reviewModal").style.display =
+                "none";
+        });
+    document.getElementById("confirmButton")
+        .addEventListener("click", () => {
+            window.location.href =
+                "thankyou.html";
+        });
 });
-document
- .getElementById("confirmButton")
- .addEventListener("click", () => {
-    window.location.href =
-        "thankyou.html";
-});
+
 
