@@ -56,6 +56,7 @@ firstNameInput.addEventListener('input', () => {
     if (!validateFirstName(value)) {
         error.textContent = "First name must be 2–30 letters.";
         error.style.color = "red";
+        firstNameCheck.textContent = "";
     } else {
         error.textContent = "";
      firstNameCheck.textContent = "✅";
@@ -81,6 +82,7 @@ lastNameField.addEventListener('input', () => {
     const lastNameCheck = document.getElementById("lastNameCheck");
     if (!validateLastName(lastNameField.value.trim())) {
         error.textContent = "Last name must be 2–30 letters.";
+        lastNameCheck.textContent = "";
     } else {
         error.textContent = "";
         lastNameCheck.textContent = "✅";
@@ -94,6 +96,7 @@ dobField2.addEventListener('change', () => {
     const dobCheck = document.getElementById("dobCheck");
     if (!validateDOB(dobField2.value)) {
         error.textContent = "Invalid date of birth.";
+        dobCheck.textContent = ""
     } else {
         error.textContent = "";
         dobCheck.textContent = "✅";
@@ -516,7 +519,7 @@ form.addEventListener('submit', (e) => {
         document.getElementById("lastNameError").textContent = "Invalid last name.";
     }
 
-  
+    const passwordValue = document.querySelector('input[name="password"]').value;
     const userID = document.querySelector('input[name="userID"]').value.trim();
     const firstNameValue = document.querySelector('input[name="firstName"]').value.trim();
     const lastNameValue = document.querySelector('input[name="lastName"]').value.trim();
@@ -723,7 +726,7 @@ function updateErrorSummary() {
         email !== "" &&
         userID !== "" &&
         password !== "" &&
-        confirmPassword !== ""
+        confirmPassword !== "" &&
         insurance !== "";
 
     const summary = document.getElementById("errorSummary");
