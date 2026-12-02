@@ -823,17 +823,62 @@ document
 });
 
 function showReviewModal() {
-    const modal = document.getElementById("reviewModal");
-    const content = document.getElementById("modalReviewContent");
-    const firstName = document.querySelector('input[name="firstName"]').value;
-    const lastName = document.querySelector('input[name="lastName"]').value;
-    const email = document.querySelector('input[name="email"]').value;
-    const insurance = document.querySelector('input[name="insurance"]:checked')?.value || "Not Selected";
+    const modal =
+        document.getElementById("reviewModal");
+    const content =
+        document.getElementById("modalReviewContent");
+    const firstName =
+        document.querySelector('input[name="firstName"]').value;
+    const middleInitial =
+        document.querySelector('input[name="middleInitial"]').value || "N/A";
+    const lastName =
+        document.querySelector('input[name="lastName"]').value;
+    const dob =
+        document.querySelector('input[name="dob"]').value;
+    const gender =
+        document.querySelector('select[name="gender"]').value;
+    const ssn =
+        document.querySelector('input[name="ssn"]').value;
+    const address1 =
+        document.querySelector('input[name="address1"]').value;
+    const address2 =
+        document.querySelector('input[name="address2"]').value || "N/A";
+    const city =
+        document.querySelector('input[name="city"]').value;
+    const state =
+        document.querySelector('select[name="state"]').value;
+    const zip =
+        document.querySelector('input[name="zip"]').value;
+    const email =
+        document.querySelector('input[name="email"]').value;
+    const userID =
+        document.querySelector('input[name="userID"]').value;
+    const insurance =
+        document.querySelector(
+            'input[name="insurance"]:checked'
+        )?.value || "Not Selected";
+    const medicalHistory =
+        [...document.querySelectorAll('input[name="history"]:checked')]
+            .map(cb => cb.value)
+            .join(", ") || "None Selected";
     content.innerHTML = `
         <p><strong>First Name:</strong> ${firstName}</p>
+        <p><strong>Middle Initial:</strong> ${middleInitial}</p>
         <p><strong>Last Name:</strong> ${lastName}</p>
+        <p><strong>Date of Birth:</strong> ${dob}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+        <p><strong>SSN:</strong> ${ssn}</p>
+        <hr>
+        <p><strong>Address Line 1:</strong> ${address1}</p>
+        <p><strong>Address Line 2:</strong> ${address2}</p>
+        <p><strong>City:</strong> ${city}</p>
+        <p><strong>State:</strong> ${state}</p>
+        <p><strong>ZIP:</strong> ${zip}</p>
+        <hr>
         <p><strong>Email:</strong> ${email}</p>
+        <p><strong>User ID:</strong> ${userID}</p>
         <p><strong>Insurance:</strong> ${insurance}</p>
+        <p><strong>Medical History:</strong> ${medicalHistory}</p>
     `;
     modal.style.display = "block";
 }
