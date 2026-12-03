@@ -60,6 +60,10 @@ firstNameInput.addEventListener('input', () => {
     } else {
         error.textContent = "";
      firstNameCheck.textContent = "✅";
+     localStorage.setItem(
+    "firstName",
+    firstNameInput.value
+);
     
     }
   updateErrorSummary();
@@ -110,6 +114,7 @@ genderField.addEventListener('change', () => {
     const genderCheck = document.getElementById("genderCheck");
     if (!validateGender(genderField.value)) {
         error.textContent = "Please select a gender.";
+        genderCheck.textContent = "";
     } else {
         error.textContent = "";
         genderCheck.textContent = "✅";
@@ -540,7 +545,6 @@ form.addEventListener('submit', (e) => {
         alert("Please fix the errors before submitting.");
         return;
     }
-    setCookie("firstName", firstNameValue, 30);
     showReviewModal();
 
 });
@@ -890,10 +894,21 @@ window.addEventListener("load", () => {
                 "none";
         });
     document.getElementById("confirmButton")
-        .addEventListener("click", () => {
-            window.location.href =
-                "thankyou.html";
-        });
+.addEventListener("click", () => {
+    const rememberMe =
+        document.getElementById("rememberMe").checked;
+    const firstName =
+        document.querySelector('input[name="firstName"]').value;
+    if (rememberMe) {
+        setCookie("firstName", firstName, 30);
+    } else {
+        deleteCookie("firstName");
+        localStorage.clear();
+    }
+    window.location.href =
+        "thankyou.html";
+
+});
 });
 
 let inactivityTimer;
@@ -933,3 +948,13 @@ document.addEventListener("mousemove",
     resetInactivityTimer);
 
 resetInactivityTimer();
+
+window.addEventListener("load", () => {
+    const savedFirstName =
+        localStorage.getItem("firstName");
+    if (savedFirstName) {
+        document.querySelector(
+            'input[name="firstName"]'
+        ).value = savedFirstName;
+    }
+});
