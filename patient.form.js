@@ -76,6 +76,10 @@ miField.addEventListener('input', () => {
         error.textContent = "Middle initial must be 1 letter.";
     } else {
         error.textContent = "";
+     localStorage.setItem(
+    "middleInitial",
+    miField.value
+);
     }
   updateErrorSummary();
 });
@@ -90,6 +94,10 @@ lastNameField.addEventListener('input', () => {
     } else {
         error.textContent = "";
         lastNameCheck.textContent = "✅";
+       localStorage.setItem(
+        "lastName",
+        lastNameField.value
+    );
     }
   updateErrorSummary();
 });
@@ -104,6 +112,10 @@ dobField2.addEventListener('change', () => {
     } else {
         error.textContent = "";
         dobCheck.textContent = "✅";
+     localStorage.setItem(
+    "dob",
+    dobField2.value
+);
     }
   updateErrorSummary();
 });
@@ -118,6 +130,10 @@ genderField.addEventListener('change', () => {
     } else {
         error.textContent = "";
         genderCheck.textContent = "✅";
+     localStorage.setItem(
+    "gender",
+    genderField.value
+);
     }
   updateErrorSummary();
 });
@@ -180,6 +196,10 @@ address1Field.addEventListener('input', () => {
     } else {
         error.textContent = "";
         address1Check.textContent = "✅";
+     localStorage.setItem(
+    "address1",
+    address1Field.value
+);
     }
   updateErrorSummary();
 });
@@ -191,6 +211,10 @@ address2Field.addEventListener('input', () => {
         error.textContent = "Address must be 2–30 characters.";
     } else {
         error.textContent = "";
+     localStorage.setItem(
+    "address2",
+    address2Field.value
+);
     }
   updateErrorSummary();
 });
@@ -202,6 +226,10 @@ cityField.addEventListener('input', () => {
         error.textContent = "City must be 2–30 letters.";
     } else {
         error.textContent = "";
+     localStorage.setItem(
+    "city",
+    cityField.value
+);
     }
   updateErrorSummary();
 });
@@ -229,6 +257,10 @@ zipField.addEventListener('input', () => {
 
     } else {
         error.textContent = "";
+     localStorage.setItem(
+    "state",
+    stateField.value
+);
     }
   updateErrorSummary();
 });
@@ -283,6 +315,10 @@ emailField.addEventListener('input', () => {
     else {
         error.textContent = "";
         emailCheck.textContent = "✅";
+     localStorage.setItem(
+    "email",
+    emailField.value
+);
     }
 });
 
@@ -296,6 +332,10 @@ userIDField.addEventListener('input', () => {
     } else {
         error.textContent = "";
         userIDCheck.textContent = "✅";
+     localStorage.setItem(
+    "userID",
+    userIDField.value
+);
     }
   updateErrorSummary();
 });
@@ -950,11 +990,65 @@ document.addEventListener("mousemove",
 resetInactivityTimer();
 
 window.addEventListener("load", () => {
-    const savedFirstName =
-        localStorage.getItem("firstName");
-    if (savedFirstName) {
-        document.querySelector(
-            'input[name="firstName"]'
-        ).value = savedFirstName;
-    }
+const savedFirstName = localStorage.getItem("firstName");
+if (savedFirstName) {
+    document.querySelector('input[name="firstName"]').value =
+        savedFirstName;
+}
+const savedMiddleInitial = localStorage.getItem("middleInitial");
+if (savedMiddleInitial) {
+    document.querySelector('input[name="middleInitial"]').value =
+        savedMiddleInitial;
+}
+const savedLastName = localStorage.getItem("lastName");
+if (savedLastName) {
+    document.querySelector('input[name="lastName"]').value =
+        savedLastName;
+}
+const savedDOB = localStorage.getItem("dob");
+if (savedDOB) {
+    document.querySelector('input[name="dob"]').value =
+        savedDOB;
+}
+const savedGender = localStorage.getItem("gender");
+if (savedGender) {
+    document.querySelector('select[name="gender"]').value =
+        savedGender;
+}
+const savedAddress1 = localStorage.getItem("address1");
+if (savedAddress1) {
+    document.querySelector('input[name="address1"]').value =
+        savedAddress1;
+}
+const savedAddress2 = localStorage.getItem("address2");
+if (savedAddress2) {
+    document.querySelector('input[name="address2"]').value =
+        savedAddress2;
+}
+const savedCity = localStorage.getItem("city");
+if (savedCity) {
+    document.querySelector('input[name="city"]').value =
+        savedCity;
+}
+const savedState = localStorage.getItem("state");
+if (savedState) {
+    document.querySelector('select[name="state"]').value =
+        savedState;
+}
+const savedZip = localStorage.getItem("zip");
+if (savedZip) {
+    document.querySelector('input[name="zip"]').value =
+        savedZip;
+}
+const savedEmail = localStorage.getItem("email");
+if (savedEmail) {
+    document.querySelector('input[name="email"]').value =
+        savedEmail;
+}
+const savedUserID = localStorage.getItem("userID");
+if (savedUserID) {
+    document.querySelector('input[name="userID"]').value =
+        savedUserID;
+}
+ 
 });
