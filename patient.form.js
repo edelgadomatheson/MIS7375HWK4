@@ -819,10 +819,10 @@ window.addEventListener("load", () => {
     }
 });
 
-document
-.getElementById("newUserBtn")
+document.getElementById("newUserBtn")
 .addEventListener("click", () => {
     deleteCookie("firstName");
+    localStorage.clear();
     location.reload();
 });
 
